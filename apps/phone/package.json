@@ -1,0 +1,19 @@
+{
+  "name": "@semainapp/phone",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ionic serve",
+    "build": "ionic build",
+    "build:android": "ionic capacitor build android",
+    "sync": "capacitor sync"
+  },
+  "dependencies": {
+    "ionic": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5"
+  }
+}

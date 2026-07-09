@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # Backend API server
+  server:
+    build:
+      context: ..
+      dockerfile: Dockerfile.server
+    container_name: semainapp-server
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+    depends_on:
+      - db
+    networks:
+      - semainapp-network
+    restart: unless-stopped
+
+  # Next.js web application
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    container_name: semainapp-web
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+    depends_on:
+      - server
+    networks:
+      - semainapp-network
+    restart: unless-stopped
+
+  # Capacitor mobile/progressive web app
+  phone:
+    build:
+      context: ..
+      dockerfile: apps/phone/Dockerfile
+    container_name: semainapp-phone
+    ports:
+      - "8000:8000"
+    environment:
+      NODE_ENV: production
+    depends_on:
+      - server
+    networks:
+      - semainapp-network
+    restart: unless-stopped
+
+  # Optional: Database service (configure as needed)
+  db:
+    image: postgres:15-alpine
+    container_name: semainapp-db
+    environment:
+      POSTGRES_DB: semainapp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - semainapp-network
+    restart: unless-stopped
+
+networks:
+  semainapp-network:
+    driver: bridge
+
+volumes:
+  db-data:
